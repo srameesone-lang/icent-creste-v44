@@ -13,6 +13,7 @@
 require("dotenv").config();
 
 const path = require("path");
+const fs = require("fs");
 const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
@@ -25,8 +26,9 @@ const API_PREFIX = "/api/v1";
 
 const dbPath = path.resolve(
   __dirname,
-  process.env.DB_PATH || "./public/data/.sqlite"
+  process.env.DB_PATH || "./data/app.sqlite"
 );
+fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 
 const db = new sqlite3.Database(dbPath, (err) => {
   if (err) {
